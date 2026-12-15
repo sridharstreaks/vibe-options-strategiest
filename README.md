@@ -2,6 +2,27 @@
 
 A GitHub-ready workspace for screening Indian index options and managing paper positions. Start with **Market scanner**, choose an index, and read the strategy or **Wait** on its card. Open **View trade plan** for the exact hypothetical legs, net premium, Greeks, stress scenarios and expiry payoff.
 
+## Save historical data privately
+
+**Windows** · Download [the main branch ZIP](https://github.com/sridharstreaks/vibe-options-strategiest/archive/refs/heads/main.zip), extract it to a private folder outside cloud sync, install [Node.js 24 LTS](https://nodejs.org/) and double-click **Dhan-Archive.cmd**. No npm install, hosted server or AI subscription is needed. Enter the client ID and access token in the local .env file, save and close it. Never paste credentials into the website, GitHub or chat. Delete the token from .env after use. A Dhan token can carry trading privileges. The downloader calls only market data routes.
+
+Check the Data API plan and its storage and retention conditions with Dhan first. Access for a month does not establish permission to retain or redistribute data. Use the archive only as permitted. The private/ directory and .env are excluded from Git and from the Pages deployment.
+
+| Menu | Command | What happens |
+|---|---|---|
+| 1 | npm run archive -- probe | Check a historical week ending two weeks ago for Nifty, India VIX if resolved, and expired ATM calls and puts |
+| 2 | npm run archive -- chain | Save one nearest-expiry chain with any available bid, ask and Greeks. Run during market hours. Receipt time cannot prove quote freshness |
+| 3 | npm run archive -- core | Request 1,824 calendar days of one-minute spot, VIX and rolling weekly calls and puts at ATM and up to three strikes either side |
+| 4 | npm run archive -- wide | Extend the same archive to ten strikes either side where supported |
+| 5 | Edit .env | Replace expired credentials locally and rerun the same selection |
+| 6 | Exit | Close the menu |
+
+Start with 1 and review **private/dhan/probe/coverage.csv**. Check all four rows, dates, invalid prices and missing IV before scaling up. If VIX is absent from the master it will be skipped with a warning. Actual coverage depends on Dhan. Check available disk space and API limits. Core plans up to 1,056 requests, wide up to 2,904 including core, spaced at least 1.1 seconds apart. Other example commands include `npm run archive -- probe BANKNIFTY MONTH` and `npm run archive -- core NIFTY MONTH`. Probe each series first. No schedule is installed.
+
+**Resume and audit.** The first bulk run fixes the exclusive end date in private/dhan/end.txt to today's IST date so a retry reuses the same 28-day windows. Save a separate copy of the whole private directory before changing dates. Completed chunks contain the request parameters, receipt time and raw response in compressed JSON. No authentication headers are recorded. The latest run rewrites private/dhan/history/coverage.csv. Preserve that report separately per run. Review gaps and flagged observations before use. Rows counted do not prove session completeness. Validate against the trading calendar and deduplicate by timestamp at boundaries. Empty windows are retried on the next run. The archive is separate from scanner JSON imports.
+
+**Backtest limitations.** Rolling ATM changes strike as spot changes. Reconstruct fixed positions by actual strike, option type and verified historical expiry and lot size. Stop tracking when the required contract cannot be identified. Never join ATM prices across strikes as a position. Historical IV is not a complete Greek history. Model estimates require an expiry calendar, rates and consistent IV units. Historical bid/ask depth, executable fills and actual slippage are not supplied by these rolling bars. The archive cannot supply tomorrow's quotes. The downloader has been tested with fixtures. Verify the probe against your account before relying on it.
+
 ## Try it in a minute
 
 Open `public/index.html` in a modern browser, or install Node.js 24 and run `npm start` in this directory. Open [the local dashboard](http://127.0.0.1:8787/). The application uses the Node standard library and requires no package installation.
