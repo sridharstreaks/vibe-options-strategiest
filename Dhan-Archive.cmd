@@ -16,7 +16,7 @@ if not exist ".env" (
 :menu
 echo.
 echo Nifty 50 - private Dhan archive
-echo 1 Test access with one historical week
+echo 1 Test access with two recent weekdays
 echo 2 Save one current option chain including available Greeks
 echo 3 Download or resume Nifty weekly ATM to +/-3 and spot plus India VIX
 echo 4 Extend to +/-10 where available

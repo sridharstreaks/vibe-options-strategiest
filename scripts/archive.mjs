@@ -19,11 +19,15 @@ export function plan(indices,start,end,width=3,flag='WEEK',symbol='NIFTY'){
       if(!number(indices[key]?.id))continue;
       jobs.push({key,path:'charts/intraday',body:{securityId:String(indices[key].id),exchangeSegment:'IDX_I',instrument:'INDEX',interval:'1',oi:false,...range}});
     }
-    for(let i=0;i<=2*width;i++){
+    // The rolling endpoint returned both date boundaries. Longer spans hit DH-905.
+    for(let at=t;at<Date.parse(range.toDate);at+=2*day){
+      const optionRange={fromDate:date(at),toDate:date(Math.min(at+day,Date.parse(range.toDate)-day))};
+      for(let i=0;i<=2*width;i++){
       const strike=i===0?'ATM':'ATM'+(i%2?'+':'-')+Math.ceil(i/2);
       for(const side of ['CALL','PUT']) jobs.push({key:[symbol,flag,1,strike,side].join('_'),path:'charts/rollingoption',
         body:{securityId:indices[symbol].id,exchangeSegment:symbol==='SENSEX'?'BSE_FNO':'NSE_FNO',instrument:'OPTIDX',
-          interval:'1',expiryFlag:flag,expiryCode:1,strike,drvOptionType:side,requiredData:fields,...range}});
+          interval:'1',expiryFlag:flag,expiryCode:1,strike,drvOptionType:side,requiredData:fields,...optionRange}});
+      }
     }
   }
   return jobs;
@@ -58,7 +62,7 @@ async function request(path,body){
     await pause(Math.max(0,lastRequest+1100-Date.now()));
     lastRequest=Date.now();
     const response=await fetch('https://api.dhan.co/v2/'+path,{method:'POST',redirect:'error',
-      headers:{'Content-Type':'application/json','client-id':process.env.DHAN_CLIENT_ID,'access-token':process.env.DHAN_ACCESS_TOKEN},
+      headers:{'Content-Type':'application/json',...(path==='charts/rollingoption'?{}:{'client-id':process.env.DHAN_CLIENT_ID}),'access-token':process.env.DHAN_ACCESS_TOKEN},
       body:JSON.stringify(body),signal:AbortSignal.timeout(60000)});
     const raw=await response.json().catch(()=>null);
     const code=String(raw?.errorCode??raw?.data?.code??raw?.code??'').replace(/[^A-Z0-9-]/gi,'').slice(0,12);
@@ -84,7 +88,7 @@ export async function collect(jobs,dir,fetchData=request,log=console.log){
   mkdirSync(dir,{recursive:true});
   const report=dir+'/coverage.csv';
   writeFileSync(report,'dataset,from,to,status,rows,first,last,invalid,missingIV\n');
-  let gaps=0,done=0,flags=0;
+  let gaps=0,done=0,flags=0,calls=0;
   for(const j of jobs){
     const {fromDate,toDate}=j.body, file=dir+'/'+j.key+'_'+fromDate+'_'+toDate+'.json.gz';
     let summary,status='saved';
@@ -98,6 +102,7 @@ export async function collect(jobs,dir,fetchData=request,log=console.log){
         } catch { /* Re-fetch broken chunks. */ }
       }
       if(!summary){
+        if(++calls>4000)throw Error('Batch limit reached. Resume after your data request quota resets.');
         const raw=await fetchData(j.path,j.body);
         try{summary=inspect(j,raw);}catch(e){throw new Gap(e.message);}
         save(file,{job:j,receivedAt:new Date().toISOString(),raw});
@@ -139,8 +144,10 @@ async function main(){
   }
   const probe=mode==='probe', anchor=root+'/end.txt';
   if(!probe&&!existsSync(anchor))writeFileSync(anchor,today,{flag:'wx'});
-  const end=probe?date(Date.parse(today)-14*day):readFileSync(anchor,'utf8').trim();
-  const start=probe?date(Date.parse(end)-7*day):date(Date.parse(end)-1824*day);
+  let last=Date.parse(today)-day;
+  while(![2,3,4,5].includes(new Date(last).getUTCDay()))last-=day;
+  const end=probe?date(last+day):readFileSync(anchor,'utf8').trim();
+  const start=probe?date(Date.parse(end)-2*day):date(Date.parse(end)-1824*day);
   if(!indices.INDIAVIX)console.warn('India VIX missing from master. VIX will be skipped.');
   const jobs=plan(indices,start,end,probe?0:mode==='core'?3:10,flag,symbol);
   const dir=root+'/'+(probe?'probe':'history');

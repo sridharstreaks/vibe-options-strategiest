@@ -8,9 +8,12 @@ const indices={NIFTY:{id:13},INDIAVIX:{id:21}};
 const jobs=plan(indices,'2025-01-01','2025-01-30');
 const leg={timestamp:[1735790400],open:[80],close:[81],low:[78],high:[89],iv:[14],oi:[100],volume:[12],spot:[24000],strike:[24000]};
 test('weekly jobs split time, prioritize ATM and separate CE and PE',()=>{
-  assert.equal(jobs.length,32);
-  assert.equal(jobs[16].body.fromDate,jobs[0].body.toDate);
-  assert.equal(jobs.at(-1).body.toDate,'2025-01-30');
+  assert.equal(jobs.length,214);
+  assert.equal(jobs[198].body.fromDate,jobs[0].body.toDate);
+  assert.equal(jobs.at(-1).body.toDate,'2025-01-29');
+  const calls=jobs.filter(j=>j.key==='NIFTY_WEEK_1_ATM_CALL');
+  const days=calls.flatMap(({body:b})=>[...new Set([b.fromDate,b.toDate])]);
+  assert.deepEqual(days,Array.from({length:29},(_,i)=>'2025-01-'+String(i+1).padStart(2,'0')));
   assert.equal(jobs[2].body.strike,'ATM');
   assert.equal(jobs[3].body.drvOptionType,'PUT');
   assert.equal(jobs[2].body.expiryFlag,'WEEK');
