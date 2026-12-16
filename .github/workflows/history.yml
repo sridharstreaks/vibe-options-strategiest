@@ -1,0 +1,50 @@
+name: Nifty history
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/history.yml']
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First date inclusive YYYY-MM-DD
+        required: true
+        type: string
+      end:
+        description: End exclusive YYYY-MM-DD (maximum 100 days)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency: dhan-history
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sridharstreaks/vibe-options-strategiest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Collect one minute data
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          FIRST: ${{ inputs.start || '2021-12-16' }}
+          END: ${{ inputs.end || '2021-12-18' }}
+        run: node scripts/backfill.mjs "$FIRST" "$END"
+      - name: Seal the batch
+        if: always() && hashFiles('private/backfill/coverage.csv') != ''
+        run: |
+          set -eu
+          zip -q -0 -r "$RUNNER_TEMP/history.zip" private/backfill
+          node scripts/vault.mjs seal "$RUNNER_TEMP/history.zip" history.vibe
+          rm -rf private/backfill "$RUNNER_TEMP/history.zip"
+          sha256sum history.vibe
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('history.vibe') != ''
+        with:
+          name: Nifty-${{ github.run_id }}-${{ github.run_attempt }}
+          path: history.vibe
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

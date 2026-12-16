@@ -10,3 +10,6 @@ private/
 *.backup.json
 .DS_Store
 .vscode/
+*.pem
+!scripts/archive-public.pem
+*.vibe
