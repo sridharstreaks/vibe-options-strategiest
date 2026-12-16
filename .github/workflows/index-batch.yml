@@ -1,0 +1,77 @@
+name: Index history batch
+on:
+  workflow_call:
+    inputs:
+      tier:
+        required: true
+        type: string
+      start:
+        required: true
+        type: string
+      end:
+        required: true
+        type: string
+    secrets:
+      DHAN_CLIENT_ID:
+        required: true
+      DHAN_ACCESS_TOKEN:
+        required: true
+  workflow_dispatch:
+    inputs:
+      tier:
+        required: true
+        type: string
+      start:
+        description: First date inclusive YYYY-MM-DD
+        required: true
+        type: string
+      end:
+        description: End exclusive YYYY-MM-DD (maximum 56 days)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency: dhan-index-batch
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sridharstreaks/vibe-options-strategiest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate batch
+        env:
+          TIER: ${{ inputs.tier }}
+          ARCHIVE_SLOW: 'yes'
+          FIRST: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          [[ "$TIER" == primary || "$TIER" == research ]]
+          [[ "$FIRST" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && "$END" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+      - name: Collect one minute data
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TIER: ${{ inputs.tier }}
+          ARCHIVE_SLOW: 'yes'
+          FIRST: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: node scripts/indices.mjs "$TIER" "$FIRST" "$END"
+      - name: Seal the batch
+        if: always() && hashFiles('private/indices/coverage.csv') != ''
+        run: |
+          set -eu
+          zip -q -0 -r "$RUNNER_TEMP/history.zip" private/indices
+          node scripts/vault.mjs seal "$RUNNER_TEMP/history.zip" history.vibe
+          rm -rf private/indices "$RUNNER_TEMP/history.zip"
+          sha256sum history.vibe
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('history.vibe') != ''
+        with:
+          name: ${{ inputs.tier }}-${{ inputs.start }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: history.vibe
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

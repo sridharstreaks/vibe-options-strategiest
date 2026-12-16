@@ -1,0 +1,687 @@
+name: Priority and research history
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/indices-2021-2026.yml']
+permissions:
+  contents: read
+jobs:
+  primary00:
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2021-12-16'
+      end: '2021-12-18'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary01:
+    needs: primary00
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2021-12-18'
+      end: '2022-02-12'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary02:
+    needs: primary01
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2022-02-12'
+      end: '2022-04-09'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary03:
+    needs: primary02
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2022-04-09'
+      end: '2022-06-04'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary04:
+    needs: primary03
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2022-06-04'
+      end: '2022-07-30'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary05:
+    needs: primary04
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2022-07-30'
+      end: '2022-09-24'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary06:
+    needs: primary05
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2022-09-24'
+      end: '2022-11-19'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary07:
+    needs: primary06
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2022-11-19'
+      end: '2023-01-14'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary08:
+    needs: primary07
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2023-01-14'
+      end: '2023-03-11'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary09:
+    needs: primary08
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2023-03-11'
+      end: '2023-05-06'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary10:
+    needs: primary09
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2023-05-06'
+      end: '2023-07-01'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary11:
+    needs: primary10
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2023-07-01'
+      end: '2023-08-26'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary12:
+    needs: primary11
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2023-08-26'
+      end: '2023-10-21'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary13:
+    needs: primary12
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2023-10-21'
+      end: '2023-12-16'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary14:
+    needs: primary13
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2023-12-16'
+      end: '2024-02-10'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary15:
+    needs: primary14
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2024-02-10'
+      end: '2024-04-06'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary16:
+    needs: primary15
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2024-04-06'
+      end: '2024-06-01'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary17:
+    needs: primary16
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2024-06-01'
+      end: '2024-07-27'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary18:
+    needs: primary17
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2024-07-27'
+      end: '2024-09-21'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary19:
+    needs: primary18
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2024-09-21'
+      end: '2024-11-16'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary20:
+    needs: primary19
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2024-11-16'
+      end: '2025-01-11'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary21:
+    needs: primary20
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2025-01-11'
+      end: '2025-03-08'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary22:
+    needs: primary21
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2025-03-08'
+      end: '2025-05-03'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary23:
+    needs: primary22
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2025-05-03'
+      end: '2025-06-28'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary24:
+    needs: primary23
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2025-06-28'
+      end: '2025-08-23'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary25:
+    needs: primary24
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2025-08-23'
+      end: '2025-10-18'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary26:
+    needs: primary25
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2025-10-18'
+      end: '2025-12-13'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary27:
+    needs: primary26
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2025-12-13'
+      end: '2026-02-07'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary28:
+    needs: primary27
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2026-02-07'
+      end: '2026-04-04'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary29:
+    needs: primary28
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2026-04-04'
+      end: '2026-05-30'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary30:
+    needs: primary29
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2026-05-30'
+      end: '2026-07-25'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary31:
+    needs: primary30
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2026-07-25'
+      end: '2026-09-19'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary32:
+    needs: primary31
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2026-09-19'
+      end: '2026-11-14'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  primary33:
+    needs: primary32
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: primary
+      start: '2026-11-14'
+      end: '2026-12-16'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research00:
+    needs: primary33
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2021-12-16'
+      end: '2021-12-18'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research01:
+    needs: research00
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2021-12-18'
+      end: '2022-02-12'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research02:
+    needs: research01
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2022-02-12'
+      end: '2022-04-09'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research03:
+    needs: research02
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2022-04-09'
+      end: '2022-06-04'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research04:
+    needs: research03
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2022-06-04'
+      end: '2022-07-30'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research05:
+    needs: research04
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2022-07-30'
+      end: '2022-09-24'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research06:
+    needs: research05
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2022-09-24'
+      end: '2022-11-19'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research07:
+    needs: research06
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2022-11-19'
+      end: '2023-01-14'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research08:
+    needs: research07
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2023-01-14'
+      end: '2023-03-11'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research09:
+    needs: research08
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2023-03-11'
+      end: '2023-05-06'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research10:
+    needs: research09
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2023-05-06'
+      end: '2023-07-01'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research11:
+    needs: research10
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2023-07-01'
+      end: '2023-08-26'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research12:
+    needs: research11
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2023-08-26'
+      end: '2023-10-21'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research13:
+    needs: research12
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2023-10-21'
+      end: '2023-12-16'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research14:
+    needs: research13
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2023-12-16'
+      end: '2024-02-10'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research15:
+    needs: research14
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2024-02-10'
+      end: '2024-04-06'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research16:
+    needs: research15
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2024-04-06'
+      end: '2024-06-01'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research17:
+    needs: research16
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2024-06-01'
+      end: '2024-07-27'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research18:
+    needs: research17
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2024-07-27'
+      end: '2024-09-21'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research19:
+    needs: research18
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2024-09-21'
+      end: '2024-11-16'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research20:
+    needs: research19
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2024-11-16'
+      end: '2025-01-11'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research21:
+    needs: research20
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2025-01-11'
+      end: '2025-03-08'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research22:
+    needs: research21
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2025-03-08'
+      end: '2025-05-03'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research23:
+    needs: research22
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2025-05-03'
+      end: '2025-06-28'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research24:
+    needs: research23
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2025-06-28'
+      end: '2025-08-23'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research25:
+    needs: research24
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2025-08-23'
+      end: '2025-10-18'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research26:
+    needs: research25
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2025-10-18'
+      end: '2025-12-13'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research27:
+    needs: research26
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2025-12-13'
+      end: '2026-02-07'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research28:
+    needs: research27
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2026-02-07'
+      end: '2026-04-04'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research29:
+    needs: research28
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2026-04-04'
+      end: '2026-05-30'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research30:
+    needs: research29
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2026-05-30'
+      end: '2026-07-25'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research31:
+    needs: research30
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2026-07-25'
+      end: '2026-09-19'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research32:
+    needs: research31
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2026-09-19'
+      end: '2026-11-14'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  research33:
+    needs: research32
+    uses: ./.github/workflows/index-batch.yml
+    with:
+      tier: research
+      start: '2026-11-14'
+      end: '2026-12-16'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}

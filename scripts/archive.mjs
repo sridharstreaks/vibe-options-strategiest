@@ -59,7 +59,7 @@ export function inspect(job,raw){
 let lastRequest=0;
 async function request(path,body){
   for(let attempt=0;attempt<4;attempt++){
-    await pause(Math.max(0,lastRequest+600-Date.now()));
+    await pause(Math.max(0,lastRequest+(process.env.ARCHIVE_SLOW==='yes'?1200:600)-Date.now()));
     lastRequest=Date.now();
     let response;
     try{response=await fetch('https://api.dhan.co/v2/'+path,{method:'POST',redirect:'error',
