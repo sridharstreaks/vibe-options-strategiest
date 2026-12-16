@@ -1,0 +1,66 @@
+name: Check other index history
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/index-samples.yml']
+permissions:
+  contents: read
+concurrency: index-samples
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sridharstreaks/vibe-options-strategiest'
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Sample spot and nearest ATM call and put
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import {instrumentMaster} from './server/desk.mjs';
+          import {plan,collect} from './scripts/archive.mjs';
+          const {indices}=await instrumentMaster();
+          const jobs=[];
+          const sets=[
+            ['BANKNIFTY','2021-12-16'],['FINNIFTY','2021-12-16'],
+            ['MIDCPNIFTY','2022-01-24'],['SENSEX','2023-05-15'],
+            ['NIFTYNXT50','2024-04-24']
+          ];
+          for(const [symbol,early] of sets){
+            if(!indices[symbol]){console.log('Unresolved',symbol);continue;}
+            for(const start of [early,'2026-12-14']){
+              const end=new Date(Date.parse(start)+2*86400000).toISOString().slice(0,10);
+              for(const flag of ['MONTH','WEEK']){
+                if(flag==='WEEK'&&symbol!=='SENSEX'&&(start!==early||symbol==='NIFTYNXT50'))continue;
+                for(const j of plan(indices,start,end,0,flag,symbol)){
+                  if(j.key==='INDIAVIX'||(flag==='WEEK'&&!j.body.strike))continue;
+                  if(!j.body.strike)j.body.toDate=new Date(Date.parse(start)+86400000).toISOString().slice(0,10);
+                  jobs.push(j);
+                }
+              }
+            }
+          }
+          jobs.sort((a,b)=>a.body.fromDate.localeCompare(b.body.fromDate));
+          const result=await collect(jobs,'private/sample');
+          console.log('Summary',JSON.stringify(result));
+          if(result.gaps||result.flags)console.log('::warning::Review encrypted coverage report for gaps and quality flags.');
+          if(result.gaps===jobs.length)process.exitCode=1;
+          JS
+      - name: Encrypt samples
+        if: always() && hashFiles('private/sample/coverage.csv') != ''
+        run: |
+          zip -q -0 -r "$RUNNER_TEMP/sample.zip" private/sample
+          node scripts/vault.mjs seal "$RUNNER_TEMP/sample.zip" sample.vibe
+          rm -rf private/sample "$RUNNER_TEMP/sample.zip"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('sample.vibe') != ''
+        with:
+          name: Index-samples-${{ github.run_id }}-${{ github.run_attempt }}
+          path: sample.vibe
+          retention-days: 30
+          compression-level: 0
