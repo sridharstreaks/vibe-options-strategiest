@@ -28,6 +28,15 @@ jobs:
           echo 'Both secrets present'
           failed=0
           for mode in probe chain; do
-            node scripts/archive.mjs "$mode" || failed=1
+            rc=0
+            node scripts/archive.mjs "$mode" || rc=$?
+            if [[ "$mode" == probe && -f private/dhan/probe/coverage.csv ]]; then
+              awk -F, 'NR>1 {print "Audit", $1, "first", $6, "last", $7, "invalid", $8, "missing-IV", $9}' private/dhan/probe/coverage.csv
+              if [[ "$rc" == 2 ]] && awk -F, 'NR>1 && ($4!="saved" || $5<=0) {bad=1} END {exit (NR!=5 || bad)}' private/dhan/probe/coverage.csv; then
+                echo "::warning::All four routes returned data with quality flags. Review audit counts before analysis."
+                continue
+              fi
+            fi
+            if [[ "$rc" != 0 ]]; then failed=1; fi
           done
           exit "$failed"
