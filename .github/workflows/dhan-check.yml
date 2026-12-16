@@ -32,12 +32,12 @@ jobs:
           const {indices}=await instrumentMaster()
           console.log('Index matches Nifty', indices.NIFTY.id===13)
           const b=plan(indices,'2026-11-25','2026-12-02',0).find(j=>j.body.strike).body
-          for(const [name,changes] of Object.entries({today:{fromDate:'2026-12-09',toDate:'2026-12-16'},short:{fromDate:'2026-12-14',toDate:'2026-12-15'},previous:{fromDate:'2026-09-07',toDate:'2026-09-11'},week:{fromDate:'2026-11-16',toDate:'2026-11-20',interval:5},example:{expiryFlag:'MONTH',fromDate:'2025-03-03',toDate:'2025-03-21',requiredData:['open','high','low','close','volume']},oct:{fromDate:'2026-10-01',toDate:'2026-10-28'},first:{fromDate:'2026-11-01',toDate:'2026-11-28'}})){
+          for(const [name,changes] of Object.entries({put:{fromDate:'2026-12-14',toDate:'2026-12-15',drvOptionType:'PUT'},nov:{fromDate:'2026-11-25',toDate:'2026-11-26'},old:{fromDate:'2025-04-03',toDate:'2025-04-04'},older:{fromDate:'2022-04-04',toDate:'2022-04-05'},fri:{fromDate:'2026-12-10',toDate:'2026-12-11'},single:{fromDate:'2026-11-25',toDate:'2026-11-25'},three:{fromDate:'2026-12-09',toDate:'2026-12-11'},prior:{fromDate:'2026-12-08',toDate:'2026-12-09'}})){
             await new Promise(resolve=>setTimeout(resolve,1400))
             const res=await fetch('https://api.dhan.co/v2/charts/rollingoption',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','access-token':process.env.DHAN_ACCESS_TOKEN},body:JSON.stringify({...b,...changes})})
             const data=await res.json()
             const reason=String(data.errorMessage||'').toLowerCase()
-            console.log('Variant',name,res.status,data.data?.ce?.timestamp?.length??0,['interval','strike','expiry','security','missing','date','requireddata','instrument','parameter','optiontype','index'].filter(x=>reason.includes(x)).join(','))
+            console.log('Variant',name,res.status,(data.data?.ce??data.data?.pe)?.timestamp?.length??0,['interval','strike','expiry','security','missing','date','requireddata','instrument','parameter','optiontype','index'].filter(x=>reason.includes(x)).join(','))
             if([401,403,429].includes(res.status))break
           }
           JS
