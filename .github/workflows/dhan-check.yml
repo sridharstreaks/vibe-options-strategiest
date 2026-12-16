@@ -1,0 +1,33 @@
+name: Check Dhan access
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dhan-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: dhan-data
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sridharstreaks/vibe-options-strategiest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check required secrets and read-only data routes
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: |
+          set -eu
+          trap 'rm -rf private/dhan' EXIT
+          test -n "$DHAN_CLIENT_ID" || { echo 'Missing client ID'; exit 1; }
+          test -n "$DHAN_ACCESS_TOKEN" || { echo 'Missing access token'; exit 1; }
+          echo 'Both secrets present'
+          failed=0
+          for mode in probe chain; do
+            node scripts/archive.mjs "$mode" || failed=1
+          done
+          exit "$failed"
