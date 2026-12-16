@@ -1,0 +1,205 @@
+name: Oldest first Nifty backfill
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/backfill-2021-2026.yml']
+permissions:
+  contents: read
+jobs:
+  batch00:
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2021-12-18'
+      end: '2021-12-22'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch01:
+    needs: batch00
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2021-12-22'
+      end: '2022-03-22'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch02:
+    needs: batch01
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2022-03-22'
+      end: '2022-06-20'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch03:
+    needs: batch02
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2022-06-20'
+      end: '2022-09-18'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch04:
+    needs: batch03
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2022-09-18'
+      end: '2022-12-17'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch05:
+    needs: batch04
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2022-12-17'
+      end: '2023-03-17'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch06:
+    needs: batch05
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2023-03-17'
+      end: '2023-06-15'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch07:
+    needs: batch06
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2023-06-15'
+      end: '2023-09-13'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch08:
+    needs: batch07
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2023-09-13'
+      end: '2023-12-12'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch09:
+    needs: batch08
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2023-12-12'
+      end: '2024-03-11'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch10:
+    needs: batch09
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2024-03-11'
+      end: '2024-06-09'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch11:
+    needs: batch10
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2024-06-09'
+      end: '2024-09-07'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch12:
+    needs: batch11
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2024-09-07'
+      end: '2024-12-06'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch13:
+    needs: batch12
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2024-12-06'
+      end: '2025-03-06'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch14:
+    needs: batch13
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2025-03-06'
+      end: '2025-06-04'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch15:
+    needs: batch14
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2025-06-04'
+      end: '2025-09-02'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch16:
+    needs: batch15
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2025-09-02'
+      end: '2025-12-01'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch17:
+    needs: batch16
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2025-12-01'
+      end: '2026-03-01'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch18:
+    needs: batch17
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2026-03-01'
+      end: '2026-05-30'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch19:
+    needs: batch18
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2026-05-30'
+      end: '2026-08-28'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch20:
+    needs: batch19
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2026-08-28'
+      end: '2026-11-26'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+  batch21:
+    needs: batch20
+    uses: ./.github/workflows/history.yml
+    with:
+      start: '2026-11-26'
+      end: '2026-12-16'
+    secrets:
+      DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+      DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}

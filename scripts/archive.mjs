@@ -59,11 +59,16 @@ export function inspect(job,raw){
 let lastRequest=0;
 async function request(path,body){
   for(let attempt=0;attempt<4;attempt++){
-    await pause(Math.max(0,lastRequest+1100-Date.now()));
+    await pause(Math.max(0,lastRequest+600-Date.now()));
     lastRequest=Date.now();
-    const response=await fetch('https://api.dhan.co/v2/'+path,{method:'POST',redirect:'error',
+    let response;
+    try{response=await fetch('https://api.dhan.co/v2/'+path,{method:'POST',redirect:'error',
       headers:{'Content-Type':'application/json',...(path==='charts/rollingoption'?{}:{'client-id':process.env.DHAN_CLIENT_ID}),'access-token':process.env.DHAN_ACCESS_TOKEN},
-      body:JSON.stringify(body),signal:AbortSignal.timeout(60000)});
+      body:JSON.stringify(body),signal:AbortSignal.timeout(60000)});}
+    catch{
+      if(attempt===3)throw Error('Market data connection interrupted. Resume later.');
+      await pause(2000*2**attempt);continue;
+    }
     const raw=await response.json().catch(()=>null);
     const code=String(raw?.errorCode??raw?.data?.code??raw?.code??'').replace(/[^A-Z0-9-]/gi,'').slice(0,12);
     if(response.status===429||response.status>=500||['DH-904','805'].includes(code)){

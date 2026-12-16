@@ -2,6 +2,15 @@
 
 A GitHub-ready workspace for screening Indian index options and managing paper positions. Start with **Market scanner**, choose an index, and read the strategy or **Wait** on its card. Open **View trade plan** for the exact hypothetical legs, net premium, Greeks, stress scenarios and expiry payoff.
 
+## Recover a GitHub history batch
+
+[Nifty history runs](https://github.com/sridharstreaks/vibe-options-strategiest/actions/workflows/backfill-2021-2026.yml) collect Nifty spot, India VIX and nearest weekly calls and puts at ATM and three strikes on each side. Jobs run in date order. Each batch is encrypted with a new AES-256-GCM key wrapped using RSA-OAEP SHA-256. Only ciphertext goes to workflow artifacts. Artifacts are temporary and expire after 30 days. Save them before expiry and follow the data provider's licence.
+
+1. Download the artifact ZIP and extract history.vibe into a separate folder per batch. Keep the original ZIP with its unique name.
+2. On a private computer with Node.js 24, put your Vibe-Dhan-Recovery.pem beside Open-Dhan-Archive.cmd in an extracted project copy. Keep this key offline and out of Git. Losing it prevents recovery.
+3. Drag the extracted history.vibe onto Open-Dhan-Archive.cmd or run `node scripts/vault.mjs open history.vibe batch.zip Vibe-Dhan-Recovery.pem`. Inspect private/backfill/coverage.csv inside the decrypted ZIP. Keep each batch separate.
+4. Filter non-session observations, verify special sessions and reconcile missing dates, IV and strikes before backtesting. Empty weekend requests can appear as gaps. A successful job does not guarantee complete data. Use [Nifty history](https://github.com/sridharstreaks/vibe-options-strategiest/actions/workflows/history.yml) to retry a date range up to 100 days, start inclusive and end exclusive. For an expired token, replace the GitHub secret then rerun failed jobs in the original run.
+
 ## Verify GitHub access
 
 Run [Check Dhan access](https://github.com/sridharstreaks/vibe-options-strategiest/actions/workflows/dhan-check.yml) on main after changing the DHAN_CLIENT_ID or DHAN_ACCESS_TOKEN repository secrets. This reads a short historical sample and a chain snapshot, prints status and counts, and removes downloaded data. No raw data is published. It does not renew tokens. The local downloader uses its own .env file.
@@ -21,7 +30,7 @@ Check the Data API plan and its storage and retention conditions with Dhan first
 | 5 | Edit .env | Replace expired credentials locally and rerun the same selection |
 | 6 | Exit | Close the menu |
 
-Start with 1 and review **private/dhan/probe/coverage.csv**. Check all four rows, dates, invalid prices and missing IV before scaling up. If VIX is absent from the master it will be skipped with a warning. Actual coverage depends on Dhan. Check available disk space and API limits. Core plans up to 12,900 requests, wide up to 38,436 including core, spaced at least 1.1 seconds apart. The local batch stops after 4,000 uncached chunks. Resume after checking your quota. Other example commands include `npm run archive -- probe BANKNIFTY MONTH` and `npm run archive -- core NIFTY MONTH`. Probe each series first. No schedule is installed.
+Start with 1 and review **private/dhan/probe/coverage.csv**. Check all four rows, dates, invalid prices and missing IV before scaling up. If VIX is absent from the master it will be skipped with a warning. Actual coverage depends on Dhan. Check available disk space and API limits. Core plans up to 12,900 requests, wide up to 38,436 including core, spaced at least 0.6 seconds apart. The local batch stops after 4,000 uncached chunks. Resume after checking your quota. Other example commands include `npm run archive -- probe BANKNIFTY MONTH` and `npm run archive -- core NIFTY MONTH`. Probe each series first. No schedule is installed.
 
 **Resume and audit.** The first bulk run fixes the exclusive end date in private/dhan/end.txt to today's IST date so a retry reuses the same windows (28 days for indices and at most two inclusive dates for rolling options). Save a separate copy of the whole private directory before changing dates. Completed chunks contain the request parameters, receipt time and raw response in compressed JSON. No authentication headers are recorded. The latest run rewrites private/dhan/history/coverage.csv. Preserve that report separately per run. Review gaps and flagged observations before use. Rows counted do not prove session completeness. Validate against the trading calendar and deduplicate by timestamp at boundaries. Empty windows are retried on the next run. The archive is separate from scanner JSON imports.
 
